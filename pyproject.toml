@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "invoice-pdf-generator"
+version = "0.1.0"
+description = "Invoice PDF generation from JSON invoice data"
+requires-python = ">=3.11"
+dependencies = ["typer>=0.12", "rich>=13.0", "jinja2>=3.0", "pydantic>=2.0"]
+license = {text = "MIT"}
+readme = "README.md"
+[project.scripts]
+invoice-pdf = "invoice_pdf_generator.cli:app"
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6", "weasyprint>=60"]
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
